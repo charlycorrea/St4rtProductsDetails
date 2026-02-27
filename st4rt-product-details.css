@@ -1,0 +1,213 @@
+/* ST4RT Product Details — Layout + Background
+   - Desktop: 3 columnas (texto / imagen / beneficios)
+   - Mobile: stack (texto + beneficios arriba / imagen / botón abajo)
+*/
+.st4rt-pd{
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.st4rt-pd::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--pd-bg-url);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--pd-bg-o, 0.35);
+  pointer-events: none;
+}
+
+.st4rt-pd__inner{
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.2fr;
+  gap: 22px;
+  padding: 28px;
+  align-items: stretch;
+}
+
+/* ST4RT PD — Typography (fonts via font_picker) */
+.st4rt-pd__title{
+  margin: 0 0 10px;
+  font-family: var(--pd-title-font, inherit);
+  font-size: var(--pd-title-size, 42px);
+  line-height: 0.95;
+  letter-spacing: 0.5px;
+  color: var(--pd-title-color, #fff);
+  text-transform: uppercase;
+}
+
+.st4rt-pd__desc{
+  font-family: var(--pd-desc-font, inherit);
+  font-size: var(--pd-desc-size, 14px);
+  line-height: 1.35;
+  color: var(--pd-desc-color, #eaeaea);
+  max-width: 46ch;
+}
+
+.st4rt-pd__category{
+  writing-mode: vertical-rl;   /* replica la idea de “APARIENCIA” en desktop */
+  transform: rotate(180deg);
+  font-family: var(--pd-cat-font, inherit);
+  font-size: var(--pd-cat-size, 14px);
+  letter-spacing: 2px;
+  color: var(--pd-cat-color, #ff4fd8);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* ST4RT PD — Left column */
+.st4rt-pd__left{
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ST4RT PD — Buy slot (App block) */
+.st4rt-pd__buy{
+  margin-top: 16px;
+  /* No tocamos estilos del botón, Releasit inyecta su propio markup.
+     Solo aseguramos contención. */
+}
+
+/* ST4RT PD — Center (image) */
+.st4rt-pd__center{
+  display: grid;
+  place-items: center;
+}
+
+.st4rt-pd__media{
+  height: 100%;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.st4rt-pd__img{
+  /* “70% del alto del contenedor” como referencia */
+  height: 70%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ST4RT PD — Right (benefits accordion) */
+.st4rt-pd__right{
+  display: flex;
+}
+
+.st4rt-pd__benefits{
+  width: 100%;
+  border-radius: 16px;
+  padding: 16px 16px 10px;
+  background: rgba(0,0,0,0.22);
+  backdrop-filter: blur(4px);
+}
+
+.st4rt-pd__benefit-head{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  padding: 10px 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.st4rt-pd__benefit-left{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.st4rt-pd__benefit-icon{
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.st4rt-pd__benefit-title{
+  font-family: var(--pd-benefit-title-font, inherit);
+  font-size: var(--pd-benefit-title-size, 16px);
+  color: var(--pd-benefit-title-color, #fff);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st4rt-pd__benefit-sign{
+  font-size: 22px;
+  line-height: 1;
+  color: #b9ff2f; /* como en referencia (+ verde) */
+  transform: translateY(-1px);
+}
+
+.st4rt-pd__benefit-panel{
+  padding: 0 6px 10px;
+  display: none;
+}
+
+.st4rt-pd__benefit-panel[data-open]{
+  display: block;
+}
+
+.st4rt-pd__benefit-desc{
+  font-family: var(--pd-benefit-desc-font, inherit);
+  font-size: var(--pd-benefit-desc-size, 13px);
+  line-height: 1.35;
+  color: var(--pd-benefit-desc-color, #ededed);
+}
+
+.st4rt-pd__sep{
+  height: 1px;
+  background: var(--pd-sep-color, rgba(255,255,255,0.25));
+  margin: 2px 0;
+}
+
+/* ST4RT PD — Responsive (Mobile) */
+@media (max-width: 749px){
+  .st4rt-pd__inner{
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .st4rt-pd__category{
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin-bottom: 0;
+    letter-spacing: 1.5px;
+  }
+
+  .st4rt-pd__title{
+    line-height: 0.95;
+  }
+
+  .st4rt-pd__desc{
+    max-width: 100%;
+  }
+
+  .st4rt-pd__img{
+    height: 55vh; /* visual tipo mock, grande sin deformar */
+    max-height: 420px;
+  }
+
+  .st4rt-pd__benefits{
+    background: rgba(0,0,0,0.18);
+  }
+
+  .st4rt-pd__buy{
+    margin-top: 8px;
+  }
+}
