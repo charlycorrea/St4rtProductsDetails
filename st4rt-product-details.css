@@ -1,11 +1,12 @@
 /* ST4RT Product Details — Layout + Background
-   - Desktop: 3 columnas (texto / imagen / beneficios)
-   - Mobile: stack (texto + beneficios arriba / imagen / botón abajo)
+   - Desktop: bloque de contenido + beneficios con packshot sobrepuesto a la derecha
+   - Mobile: stack
 */
 .st4rt-pd{
   position: relative;
   border-radius: 18px;
   overflow: hidden;
+  background: linear-gradient(145deg, #573ec9 0%, #3e2ca8 55%, #573ec9 100%);
 }
 
 .st4rt-pd::before{
@@ -22,11 +23,8 @@
 .st4rt-pd__inner{
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr 1.2fr;
-  gap: 22px;
-  padding: 28px;
-  align-items: stretch;
+  padding: 26px 24px;
+  min-height: 520px;
 }
 
 /* ST4RT PD — Typography (fonts via font_picker) */
@@ -38,6 +36,7 @@
   letter-spacing: 0.5px;
   color: var(--pd-title-color, #fff);
   text-transform: uppercase;
+  max-width: 9ch;
 }
 
 .st4rt-pd__desc{
@@ -45,11 +44,11 @@
   font-size: var(--pd-desc-size, 14px);
   line-height: 1.35;
   color: var(--pd-desc-color, #eaeaea);
-  max-width: 46ch;
+  max-width: 40ch;
 }
 
 .st4rt-pd__category{
-  writing-mode: vertical-rl;   /* replica la idea de “APARIENCIA” en desktop */
+  writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: var(--pd-cat-font, inherit);
   font-size: var(--pd-cat-size, 14px);
@@ -66,47 +65,40 @@
   justify-content: flex-start;
   gap: 10px;
   min-width: 0;
+  padding-right: clamp(130px, 32%, 240px);
 }
 
-/* ST4RT PD — Buy slot (App block) */
-.st4rt-pd__buy{
-  margin-top: 16px;
-  /* No tocamos estilos del botón, Releasit inyecta su propio markup.
-     Solo aseguramos contención. */
-}
-
-/* ST4RT PD — Center (image) */
+/* ST4RT PD — Packshot superpuesto */
 .st4rt-pd__center{
-  display: grid;
-  place-items: center;
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+  width: clamp(150px, 30%, 250px);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .st4rt-pd__media{
-  height: 100%;
   width: 100%;
   display: grid;
-  place-items: center;
+  place-items: end center;
 }
 
 .st4rt-pd__img{
-  /* “70% del alto del contenedor” como referencia */
-  height: 70%;
+  height: clamp(320px, 56vh, 500px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
   display: block;
 }
 
-/* ST4RT PD — Right (benefits accordion) */
-.st4rt-pd__right{
-  display: flex;
-}
-
 .st4rt-pd__benefits{
+  margin-top: 14px;
   width: 100%;
-  border-radius: 16px;
-  padding: 16px 16px 10px;
-  background: rgba(0,0,0,0.22);
+  border-radius: 10px;
+  padding: 10px 12px 6px;
+  padding-right: clamp(130px, 34%, 250px);
+  background: rgba(16, 28, 94, 0.65);
   backdrop-filter: blur(4px);
 }
 
@@ -141,15 +133,13 @@
   font-size: var(--pd-benefit-title-size, 16px);
   color: var(--pd-benefit-title-color, #fff);
   text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
 }
 
 .st4rt-pd__benefit-sign{
   font-size: 22px;
   line-height: 1;
-  color: #b9ff2f; /* como en referencia (+ verde) */
+  color: #b9ff2f;
   transform: translateY(-1px);
 }
 
@@ -178,9 +168,8 @@
 /* ST4RT PD — Responsive (Mobile) */
 @media (max-width: 749px){
   .st4rt-pd__inner{
-    grid-template-columns: 1fr;
-    gap: 16px;
     padding: 18px;
+    min-height: 0;
   }
 
   .st4rt-pd__category{
@@ -192,22 +181,31 @@
 
   .st4rt-pd__title{
     line-height: 0.95;
+    max-width: none;
+  }
+
+  .st4rt-pd__left{
+    padding-right: 0;
   }
 
   .st4rt-pd__desc{
     max-width: 100%;
   }
 
+  .st4rt-pd__center{
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    pointer-events: auto;
+  }
+
   .st4rt-pd__img{
-    height: 55vh; /* visual tipo mock, grande sin deformar */
-    max-height: 420px;
+    height: clamp(260px, 48vh, 380px);
+    max-height: 380px;
   }
 
   .st4rt-pd__benefits{
+    padding-right: 12px;
     background: rgba(0,0,0,0.18);
-  }
-
-  .st4rt-pd__buy{
-    margin-top: 8px;
   }
 }

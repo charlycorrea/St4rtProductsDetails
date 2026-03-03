@@ -1,7 +1,7 @@
 {% comment %}
   ST4RT Product Details
-  - Sección para mostrar: categoría, título, descripción, imagen del producto, botón (App Block Releasit) y acordeón de beneficios.
-  - Sin X (omitido).
+  - Sección para mostrar: categoría, título, descripción, imagen del producto y acordeón de beneficios.
+  - Sin X (omitido) y sin botón de compra.
   - Beneficios: se renderiza SOLO si hay entre 3 y 5 beneficios válidos (título no vacío).
 {% endcomment %}
 
@@ -56,7 +56,7 @@
   {%- endstyle -%}
 
   <div class="st4rt-pd__inner">
-    <!-- ST4RT PD — Left: texto + botón -->
+    <!-- ST4RT PD — Left: texto + beneficios -->
     <div class="st4rt-pd__left">
       {% if section.settings.category_text != blank %}
         <div class="st4rt-pd__category" style="font-weight: {{ section.settings.cat_weight }};">
@@ -84,49 +84,7 @@
         </div>
       {% endif %}
 
-      {% comment %}
-        ST4RT PD — Slot para Releasit (App Block)
-        - En el editor: agrega un bloque de app (Releasit) dentro de esta sección.
-      {% endcomment %}
-      <div class="st4rt-pd__buy">
-        {%- for block in section.blocks -%}
-          {%- if block.type == '@app' -%}
-            {% render block %}
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
-    </div>
-
-    <!-- ST4RT PD — Center: packshot -->
-    <div class="st4rt-pd__center">
-      <div class="st4rt-pd__media">
-        {%- if section.settings.image_override != blank -%}
-          {%- assign img = section.settings.image_override -%}
-          <img
-            class="st4rt-pd__img"
-            src="{{ img | image_url: width: 1200 }}"
-            width="{{ img.width }}"
-            height="{{ img.height }}"
-            loading="lazy"
-            alt="{{ img.alt | escape }}"
-          >
-        {%- elsif pd_product != blank and pd_product.featured_media != blank -%}
-          {%- assign pm = pd_product.featured_media -%}
-          <img
-            class="st4rt-pd__img"
-            src="{{ pm | image_url: width: 1200 }}"
-            width="{{ pm.preview_image.width }}"
-            height="{{ pm.preview_image.height }}"
-            loading="lazy"
-            alt="{{ pd_product.title | escape }}"
-          >
-        {%- endif -%}
-      </div>
-    </div>
-
-    <!-- ST4RT PD — Right: beneficios -->
-    {% if show_benefits %}
-      <div class="st4rt-pd__right">
+      {% if show_benefits %}
         <div class="st4rt-pd__benefits" data-pd-accordion>
           {%- assign idx = 0 -%}
           {%- for block in section.blocks -%}
@@ -180,8 +138,36 @@
             {%- endif -%}
           {%- endfor -%}
         </div>
+      {% endif %}
+    </div>
+
+    <!-- ST4RT PD — Center: packshot -->
+    <div class="st4rt-pd__center">
+      <div class="st4rt-pd__media">
+        {%- if section.settings.image_override != blank -%}
+          {%- assign img = section.settings.image_override -%}
+          <img
+            class="st4rt-pd__img"
+            src="{{ img | image_url: width: 1200 }}"
+            width="{{ img.width }}"
+            height="{{ img.height }}"
+            loading="lazy"
+            alt="{{ img.alt | escape }}"
+          >
+        {%- elsif pd_product != blank and pd_product.featured_media != blank -%}
+          {%- assign pm = pd_product.featured_media -%}
+          <img
+            class="st4rt-pd__img"
+            src="{{ pm | image_url: width: 1200 }}"
+            width="{{ pm.preview_image.width }}"
+            height="{{ pm.preview_image.height }}"
+            loading="lazy"
+            alt="{{ pd_product.title | escape }}"
+          >
+        {%- endif -%}
       </div>
-    {% endif %}
+    </div>
+
   </div>
 </section>
 
